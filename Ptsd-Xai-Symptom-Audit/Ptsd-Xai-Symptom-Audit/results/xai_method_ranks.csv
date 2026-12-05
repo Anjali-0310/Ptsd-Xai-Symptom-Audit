@@ -1,9 +1,0 @@
-feature,SHAP_rank,LocalSurrogate_rank,Permutation_rank
-Age,4.0,3.0,7.0
-BMI,3.0,4.0,8.0
-psychological_resilience,1.0,1.0,1.0
-recent_accident,6.0,5.0,5.0
-family_accident,7.5,7.0,3.5
-witnessed_serious_injury,5.0,6.0,6.0
-witnessed_corpse,7.5,8.0,3.5
-traumatic_scene,2.0,2.0,2.0
