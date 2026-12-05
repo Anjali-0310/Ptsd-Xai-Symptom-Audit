@@ -1,0 +1,139 @@
+{
+  "seed": 42,
+  "primary_outcome": {
+    "column": "pcl_total",
+    "rule": ">= 10",
+    "interpretation": "exploratory symptom-elevation label, not diagnosis"
+  },
+  "predictors": [
+    "Age",
+    "BMI",
+    "psychological_resilience",
+    "recent_accident",
+    "family_accident",
+    "witnessed_serious_injury",
+    "witnessed_corpse",
+    "traumatic_scene"
+  ],
+  "preprocessing": {
+    "binary_source_coding": "two-level numeric codes are recoded to 0/1 for model computation only; semantic No/Yes mapping is unverified because the source workbook has no codebook",
+    "missing_values": "No imputation is implemented in this script; check source data and fail/resolve before fitting if predictor missingness exists",
+    "scaling": "StandardScaler fitted within each model pipeline / training fold",
+    "resampling": "No SMOTE or synthetic rows in primary prediction analysis",
+    "psychiatric_history": "excluded from learned predictors; used only by the authored rule layer"
+  },
+  "outer_evaluation": {
+    "type": "StratifiedKFold",
+    "n_splits": 5,
+    "n_repeats": 5,
+    "shuffle": true,
+    "random_state_per_repeat": "SEED + repeat_index_zero_based"
+  },
+  "heldout": {
+    "test_size": 0.2,
+    "stratify": true,
+    "random_state": 42,
+    "threshold_selection": "Development-only 5-fold OOF predictions; Youden J (sensitivity + specificity - 1), selected separately for XGBoost and Stacking"
+  },
+  "threshold_note": "Repeated-CV comparison metrics use probability ranking metrics and threshold 0.50 for threshold-dependent metrics. Held-out XGBoost/Stacking threshold is selected only from development-set OOF predictions; other held-out models use 0.50.",
+  "models": {
+    "Logistic Regression": {
+      "class_weight": "balanced",
+      "max_iter": 2000,
+      "random_state": "seed per fit"
+    },
+    "Random Forest": {
+      "n_estimators": 60,
+      "max_depth": 4,
+      "min_samples_leaf": 3,
+      "class_weight": "balanced",
+      "random_state": "seed per fit",
+      "n_jobs": 1
+    },
+    "XGBoost": {
+      "n_estimators": 50,
+      "max_depth": 2,
+      "learning_rate": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 1,
+      "reg_lambda": 1.0,
+      "eval_metric": "logloss",
+      "random_state": "seed per fit",
+      "n_jobs": 1
+    },
+    "Soft average": {
+      "base_estimators": [
+        "Random Forest",
+        "XGBoost"
+      ],
+      "voting": "soft",
+      "weights": [
+        1,
+        1
+      ]
+    },
+    "Stacking": {
+      "base_estimators": [
+        "Random Forest",
+        "XGBoost"
+      ],
+      "final_estimator": "LogisticRegression",
+      "final_C": 1.0,
+      "final_max_iter": 2000,
+      "final_class_weight": null,
+      "inner_cv": "StratifiedKFold(n_splits=3, shuffle=True, random_state=fit_seed)",
+      "stack_method": "predict_proba",
+      "passthrough": false
+    }
+  },
+  "xai": {
+    "target_model": "XGBoost",
+    "SHAP": "TreeSHAP on fold-held-out records when package available",
+    "permutation_importance": "average_precision scoring; 10 repeats per held-out fold",
+    "local_method": "custom local weighted Ridge surrogate; 600 perturbations per explained observation; Gaussian perturbations scaled by training-fold SD; binary indicators sampled from training-fold prevalence; exponential distance kernel bandwidth 0.75; Ridge alpha 1.0; not the LIME package",
+    "interpretation": "descriptive model attribution/approximation only; not causal, clinical, or evidence of feature effects"
+  },
+  "bootstrap_replicates": 1000,
+  "label_permutation": {
+    "n_permutations": 1000,
+    "protocol": "Separate single 3-fold stratified cross-validation; each permutation refits XGBoost with the same model configuration and fold design. This is distinct from primary repeated 5x5 CV and does not establish external generalization.",
+    "observed_auc": 0.8335411832946634,
+    "null_auc_mean": 0.49666555974477955,
+    "null_auc_95th_percentile": 0.5912608758700696,
+    "null_auc_max": 0.6841937354988399,
+    "plus_one_empirical_p_value": 0.000999000999000999
+  },
+  "augmentation_reconstruction": {
+    "repeats": 5,
+    "interpretation": "sensitivity reconstruction only; not an estimate of the exact withdrawn 2,203-row dataset",
+    "mean_real_only_auc": 0.8122832369942197,
+    "mean_mixed_auc": 0.9753934191702432,
+    "mean_auc_difference": 0.16311018217602352
+  },
+  "evaluation_design_note": "Primary repeated 5x5 CV uses all 902 unique records. The separate 721/181 split held-out results are not independent confirmation because the repeated-CV analysis also includes the held-out partition.",
+  "rule_ablation_bootstrap": {
+    "replicates": 1000,
+    "paired_metrics": [
+      "ROC-AUC",
+      "PR-AUC"
+    ],
+    "seed": 244
+  },
+  "label_permutation_replicates": 1000,
+  "software_environment": {
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "openpyxl": "3.1.5",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.1.3",
+      "matplotlib": "3.10.8",
+      "shap": "0.50.0",
+      "joblib": "1.5.3"
+    },
+    "lock_file": "requirements-lock.txt",
+    "full_freeze": "environment-freeze.txt"
+  }
+}

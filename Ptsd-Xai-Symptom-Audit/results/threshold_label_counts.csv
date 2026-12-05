@@ -1,0 +1,4 @@
+threshold,positives
+PCL ≥ 10,40
+PCL ≥ 20,23
+PCL ≥ 33,5
