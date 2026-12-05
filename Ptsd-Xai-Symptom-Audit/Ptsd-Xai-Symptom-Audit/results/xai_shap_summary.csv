@@ -1,0 +1,9 @@
+feature,mean_abs_shap
+psychological_resilience,0.5488024580478669
+traumatic_scene,0.39449014365673063
+BMI,0.12651606142520905
+Age,0.07210014387965202
+witnessed_serious_injury,0.007414993830025196
+recent_accident,0.00042513119988143446
+family_accident,0.0
+witnessed_corpse,0.0

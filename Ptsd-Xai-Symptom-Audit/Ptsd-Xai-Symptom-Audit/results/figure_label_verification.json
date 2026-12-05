@@ -1,0 +1,110 @@
+[
+  {
+    "figure": "00_framework_architecture",
+    "source_file": "static framework schematic",
+    "verified_values": "No numeric metric labels",
+    "notes": "Conceptual diagram; not a performance result"
+  },
+  {
+    "figure": "01_class_distribution",
+    "source_file": "source_target_labels.csv",
+    "verified_values": "negative=862, positive=40, n=902",
+    "notes": ""
+  },
+  {
+    "figure": "02_roc_curves",
+    "source_file": "repeat_averaged_oof_predictions.csv",
+    "verified_values": "Logistic Regression AUC=0.715806, Random Forest AUC=0.798782, XGBoost AUC=0.822303, Soft average AUC=0.814095, Stacking AUC=0.813312",
+    "notes": ""
+  },
+  {
+    "figure": "03_precision_recall",
+    "source_file": "repeat_averaged_oof_predictions.csv",
+    "verified_values": "Logistic Regression AP=0.221058, Random Forest AP=0.234656, XGBoost AP=0.257284, Soft average AP=0.268190, Stacking AP=0.255208",
+    "notes": ""
+  },
+  {
+    "figure": "04_calibration",
+    "source_file": "repeat_averaged_oof_predictions.csv",
+    "verified_values": "All five models; five quantile bins",
+    "notes": "Internal descriptive reliability only; visible deviations from ideal line; not clinical calibration"
+  },
+  {
+    "figure": "05_brier",
+    "source_file": "model_comparison.csv",
+    "verified_values": "Logistic Regression Brier=0.167770 CI=(0.153872,0.180050), Random Forest Brier=0.112874 CI=(0.106787,0.119374), XGBoost Brier=0.036758 CI=(0.028107,0.046269), Soft average Brier=0.055323 CI=(0.049159,0.061553), Stacking Brier=0.039204 CI=(0.029945,0.049350)",
+    "notes": ""
+  },
+  {
+    "figure": "06_xai_shap",
+    "source_file": "xai_shap_summary.csv",
+    "verified_values": "psychological_resilience=0.549382, traumatic_scene=0.400493, BMI=0.122009, Age=0.074553, witnessed_serious_injury=0.007673, recent_accident=0.000262, family_accident=0.000000, witnessed_corpse=0.000000",
+    "notes": "Values from saved SHAP summary"
+  },
+  {
+    "figure": "07_xai_local_surrogate",
+    "source_file": "xai_local_surrogate_summary.csv",
+    "verified_values": "psychological_resilience=0.039548, traumatic_scene=0.039006, Age=0.005666, BMI=0.005388, recent_accident=0.000400, witnessed_serious_injury=0.000360, family_accident=0.000054, witnessed_corpse=0.000006",
+    "notes": "Custom local weighted Ridge surrogate; not LIME"
+  },
+  {
+    "figure": "08_xai_permutation",
+    "source_file": "xai_permutation_importance.csv",
+    "verified_values": "psychological_resilience=0.196198, traumatic_scene=0.152469, Age=0.000184, recent_accident=0.000008, witnessed_corpse=0.000000, family_accident=0.000000, witnessed_serious_injury=-0.000063, BMI=-0.008169",
+    "notes": "Average-precision scoring; descriptive not causal"
+  },
+  {
+    "figure": "09_augmentation_inflation",
+    "source_file": "augmentation_reconstruction_repeats.csv",
+    "verified_values": "repeats=5, mean mixed-minus-real AUC=0.163110",
+    "notes": "Reconstruction only; not exact estimate for withdrawn 2,203-row file"
+  },
+  {
+    "figure": "10_rule_sensitivity_grid",
+    "source_file": "rule_sensitivity_grid.csv",
+    "verified_values": "24 saved sensitivity settings; plotted absolute ROC-AUC by low/high cut grid",
+    "notes": "Heatmap aggregates rows that share low/high cut values"
+  },
+  {
+    "figure": "11_positive_count_sensitivity",
+    "source_file": "positive_count_sensitivity.csv",
+    "verified_values": "k=10 mean AUC=0.831111 SD=0.074055, k=15 mean AUC=0.807884 SD=0.050090, k=20 mean AUC=0.839258 SD=0.032198, k=30 mean AUC=0.811914 SD=0.016603, k=40 mean AUC=0.822303 SD=0.000000",
+    "notes": "Exploratory resampling; not universal minimum"
+  },
+  {
+    "figure": "13_threshold_counts",
+    "source_file": "threshold_label_counts.csv",
+    "verified_values": "PCL \u2265 10 positives=40, PCL \u2265 20 positives=23, PCL \u2265 33 positives=5",
+    "notes": ""
+  },
+  {
+    "figure": "12_label_permutation",
+    "source_file": "complete_analysis_report.json + label_permutation_auc.csv",
+    "verified_values": "observed=0.839356, n=20, null mean=0.523803, p=0.047619",
+    "notes": "Separate 3-fold protocol"
+  },
+  {
+    "figure": "14_xai_three_method_panel",
+    "source_file": "xai_shap_summary.csv + xai_local_surrogate_summary.csv + xai_permutation_importance.csv",
+    "verified_values": "Values mapped by feature name before plotting; shared order follows SHAP rank",
+    "notes": "Method-specific scales are not comparable"
+  },
+  {
+    "figure": "15_holdout_roc",
+    "source_file": "heldout_predictions.csv + heldout_metrics.json",
+    "verified_values": "Logistic Regression AUC=0.537572, Random Forest AUC=0.802023, XGBoost AUC=0.710621, Soft average AUC=0.794798, Stacking AUC=0.797688",
+    "notes": "n=181, positives=8"
+  },
+  {
+    "figure": "16_holdout_stacking_confusion",
+    "source_file": "heldout_predictions.csv + heldout_metrics.json",
+    "verified_values": "threshold=0.057033043; TN=154, FP=19, FN=4, TP=4",
+    "notes": ""
+  },
+  {
+    "figure": "17_rule_ablation",
+    "source_file": "rule_ablation.csv",
+    "verified_values": "XGBoost baseline: ROC-AUC=0.822303, PR-AUC=0.257284, Bounds only: ROC-AUC=0.814487, PR-AUC=0.198035, Multiplier only: ROC-AUC=0.821853, PR-AUC=0.277761, Full rules: ROC-AUC=0.815603, PR-AUC=0.234234",
+    "notes": ""
+  }
+]
