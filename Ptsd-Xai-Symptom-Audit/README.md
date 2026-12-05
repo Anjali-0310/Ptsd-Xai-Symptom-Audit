@@ -70,4 +70,4 @@ The raw workbook is not included in this public-ready repository package. Downlo
 
 ## Citation and contact
 
-Please cite the camera-ready manuscript when reusing the code or results. Replace the author/contact placeholders in the manuscript before public release.
+Please cite the manuscript when reusing the code or results. 
