@@ -1,0 +1,7 @@
+{
+  "development_n": 721,
+  "development_positive": 32,
+  "test_n": 181,
+  "test_positive": 8,
+  "note": "Held-out split is separate from repeated CV over all unique rows; these are not independent confirmations."
+}
