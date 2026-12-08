@@ -32,12 +32,6 @@ This repository contains the source-only analysis code, saved predictions, updat
 
 The script uses a fixed seed (42), repeated 5×5 stratified cross-validation, an internal 80:20 hold-out, 1,000 bootstrap resamples, and 1,000 label permutations using a separate single 3-fold stratified CV protocol; XGBoost is refitted for every permutation. It records package versions and run metadata. The exact environment is also captured in `environment_versions.json` and `environment-freeze.txt`.
 
-## Reviewer-requested statistical updates
-
-- **Bootstrap:** 1,000 record-level resamples for model metric intervals. Paired rule ablation intervals are calculated for both ROC-AUC and PR-AUC using identical resampled record indices for the raw and adjusted scores.
-- **Permutation:** 1,000 permutations under a separate single 3-fold stratified cross-validation protocol. XGBoost is refitted for each permuted label vector using the same model configuration and fold design. This test is distinct from the primary repeated 5×5 CV and does not establish external generalization. The plus-one p-value is reported.
-- **Majority baseline:** always predicts the negative class. Accuracy is `1 - prevalence`, PR-AUC (average precision) equals prevalence, and recall is zero. Its ROC-AUC is 0.5 for a constant score.
-
 ## Important interpretation limits
 
 - PCL ≥10 was selected after inspecting the score distribution; this creates researcher degrees of freedom.
